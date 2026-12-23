@@ -2,11 +2,11 @@
 
 **Modular in-game CCTV infrastructure for FiveM**
 
-![Version](https://img.shields.io/badge/version-0.1.0-0D9488) ![Platform](https://img.shields.io/badge/platform-FiveM-F40552) ![Framework](https://img.shields.io/badge/framework-Qbox%20%7C%20QBCore-334155) ![Language](https://img.shields.io/badge/language-Lua-000080) ![Database](https://img.shields.io/badge/database-oxmysql-336791)
+![Version](https://img.shields.io/badge/version-0.1.0-0D9488) ![Platform](https://img.shields.io/badge/platform-FiveM-F40552) ![Framework](https://img.shields.io/badge/framework-Qbox%20%7C%20QBCore-334155) ![Language](https://img.shields.io/badge/language-Lua-000080) ![Database](https://img.shields.io/badge/database-oxmysql-336791) [![License](https://img.shields.io/badge/license-All%20Rights%20Reserved-64748B)](LICENSE)
 
 Developed by **GT** · Copyright (c) 2026 GT. All rights reserved.
 
-[Download source](https://github.com/AXE-Hex/gt_cam/archive/refs/heads/main.zip) · [Installation](#installation) · [Architecture](#resource-architecture) · [Integration API](#public-integration-api) · [Changelog](CHANGELOG.md) · [Security policy](SECURITY.md)
+[Download source](https://github.com/AXE-Hex/gt_cam/archive/refs/heads/main.zip) · [Installation](#installation) · [Architecture](#resource-architecture) · [Integration API](#public-integration-api) · [Changelog](CHANGELOG.md) · [Security policy](SECURITY.md) · [License](LICENSE)
 
 > **Scope:** GTA V / FiveM roleplay servers only. This resource provides camera infrastructure, not a standalone police MDT, real-world CCTV surveillance system, or anti-cheat product.
 
@@ -261,4 +261,4 @@ The media backend stores captures on the server with metadata in `gt_cam_media`.
 - **FiveM Streaming:** `GetGamePool('CObject')` only inspects currently streamed world objects and interiors. Administrators should walk through multi-floor buildings or MLO interiors and run additional scans for complete coverage.
 - **Model Calibration:** All 10 CCTV model entries in `config/camera_models.lua` are currently marked `calibrationStatus = 'estimated'`. Verify lens positions and default yaw/pitch in-game and adjust via Calibration mode or `config/camera_models.lua`.
 - **Client-Side Security:** Server metadata, RPCs, and session authorization are enforced server-side. Client-side scripted camera rendering cannot be made tamper-proof against modified game clients.
-- **Licensing:** No repository-wide GT licensing policy file was found during environment inspection. No open-source license has been assigned. Copyright (c) 2026 GT. All rights reserved.
+- **Licensing:** Copyright (c) 2026 GT. All rights reserved. This is a publicly visible proprietary source repository, not an open-source license grant. See [LICENSE](LICENSE) for the copyright notice and permissions. Contact GT for any permissions beyond those granted by applicable law or GitHub's terms.
