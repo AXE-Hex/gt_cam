@@ -1,0 +1,20 @@
+# Runtime data (never publish live recordings or logs)
+/media_data/
+*.log
+*.dump
+*.db
+*.sqlite
+*.sqlite3
+# Environment secrets and local server state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+server.cfg
+permissions.cfg
+# Editor and OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

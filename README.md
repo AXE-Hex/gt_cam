@@ -1,16 +1,18 @@
 # GT CAM
 
-**Developed by GT**
-**Version:** `0.1.0`
-**Copyright (c) 2026 GT. All rights reserved.**
+**Modular in-game CCTV infrastructure for FiveM**
 
-Lightweight, modular CCTV camera management infrastructure for FiveM supporting **Qbox (`qbx_core`)** and **QBCore (`qb-core`)** with mandatory **oxmysql** persistence.
+![Version](https://img.shields.io/badge/version-0.1.0-0D9488) ![Platform](https://img.shields.io/badge/platform-FiveM-F40552) ![Framework](https://img.shields.io/badge/framework-Qbox%20%7C%20QBCore-334155) ![Language](https://img.shields.io/badge/language-Lua-000080) ![Database](https://img.shields.io/badge/database-oxmysql-336791)
 
----
+Developed by **GT** · Copyright (c) 2026 GT. All rights reserved.
+
+[Download source](https://github.com/AXE-Hex/gt_cam/archive/refs/heads/main.zip) · [Installation](#installation) · [Architecture](#resource-architecture) · [Integration API](#public-integration-api) · [Changelog](CHANGELOG.md) · [Security policy](SECURITY.md)
+
+> **Scope:** GTA V / FiveM roleplay servers only. This resource provides camera infrastructure, not a standalone police MDT, real-world CCTV surveillance system, or anti-cheat product.
 
 ## Project Overview
 
-GT CAM (`gt_cam`) provides reusable server-side and client-side infrastructure to discover, register, organize, authorize, calibrate, and view existing GTA V CCTV props. It is deliberately scoped as infrastructure for other GT resources rather than a full MDT or surveillance dashboard.
+GT CAM (`gt_cam`) provides reusable server-side and client-side infrastructure to discover, register, organize, authorize, calibrate, and view existing GTA V CCTV props. It is deliberately scoped as infrastructure for other GT resources rather than a full MDT or surveillance dashboard. The resource uses a modular Lua backend, a lightweight NUI, relational persistence, and configurable trust boundaries.
 
 ### Key Features
 
@@ -26,6 +28,8 @@ GT CAM (`gt_cam`) provides reusable server-side and client-side infrastructure t
 - Calibrated model-local lens offsets transformed to world space, with 90-degree (`+/-45 deg`) and 180-degree (`+/-90 deg`) rotation limits and smooth optical zoom (`1x` to `3x`)
 - Minimal dark VS Code-inspired folder tree NUI (HTML, CSS, Vanilla JS, zero external CDNs)
 - Documented public server/client exports and local resource events
+- In-view camera switching, HUD visibility controls, and adjustable lens clearance
+- Optional game-view screenshots and experimental video-only recordings using `screencapture`; server-side media metadata and job-scoped retrieval for authorized integrations
 
 ---
 
@@ -36,6 +40,7 @@ GT CAM (`gt_cam`) provides reusable server-side and client-side infrastructure t
 - FiveM FXServer with OneSync enabled
 - `oxmysql` (mandatory)
 - `qbx_core` (Qbox) or `qb-core` (QBCore)
+- Optional: `screencapture` for screenshots and experimental recordings
 
 ### Placement
 
@@ -47,9 +52,9 @@ resources/[gt]/gt_cam
 
 ### Database Setup
 
-By default, `Config.AutoMigrate = true` applies `database/migrations/001_initial.sql` automatically on startup using non-destructive `CREATE TABLE IF NOT EXISTS` statements.
+By default, `Config.AutoMigrate = true` applies the `001_initial` and `002_media` migrations, with additive column checks for existing databases. Back up the database before upgrading and verify the migration log on a test server first.
 
-To run the migration manually instead, set `Config.AutoMigrate = false` in `config/main.lua` and import `database/migrations/001_initial.sql` into your MySQL/MariaDB database.
+For a fresh manually configured database, import both SQL migrations in order. For an existing database, verify the required columns against `server/main.lua` before disabling automatic migration.
 
 ### Server Startup Order
 
@@ -96,85 +101,18 @@ add_ace group.admin gt_cam.admin allow
 
 ```text
 gt_cam/
-├── fxmanifest.lua
-├── README.md
+├── fxmanifest.lua         # Resource entry point
+├── config/               # Models, permissions, commands, media, limits
+├── shared/               # Constants, data types, geometry and validation
+├── database/migrations/  # Initial schema and media metadata
+├── server/               # API, services, domain, repositories, security
+│   ├── adapters/         # Media storage
+│   ├── framework/        # Qbox / QBCore bridge
+│   └── permissions/      # Provider registry
+├── client/               # Discovery, editor, zones, viewing and media
+├── web/                  # NUI (HTML / CSS / JavaScript)
 ├── CHANGELOG.md
-├── config/
-│   ├── main.lua
-│   ├── commands.lua
-│   ├── permissions.lua
-│   ├── camera_models.lua
-│   └── floors.lua
-├── shared/
-│   ├── constants.lua
-│   ├── types.lua
-│   ├── utils.lua
-│   ├── geometry.lua
-│   └── validation.lua
-├── database/
-│   └── migrations/
-│       └── 001_initial.sql
-├── server/
-│   ├── main.lua
-│   ├── domain/
-│   │   ├── camera.lua
-│   │   ├── zone.lua
-│   │   ├── floor.lua
-│   │   └── access_rule.lua
-│   ├── repositories/
-│   │   ├── zone_repository.lua
-│   │   ├── floor_repository.lua
-│   │   ├── camera_repository.lua
-│   │   └── access_repository.lua
-│   ├── framework/
-│   │   ├── qbox.lua
-│   │   ├── qbcore.lua
-│   │   └── bridge.lua
-│   ├── permissions/
-│   │   ├── provider.lua
-│   │   └── registry.lua
-│   ├── security/
-│   │   └── authorization.lua
-│   ├── services/
-│   │   ├── floor_service.lua
-│   │   ├── permission_service.lua
-│   │   ├── zone_service.lua
-│   │   └── camera_service.lua
-│   └── api/
-│       ├── exports.lua
-│       └── events.lua
-├── client/
-│   ├── main.lua
-│   ├── adapters/
-│   │   ├── notifications.lua
-│   │   └── nui.lua
-│   └── features/
-│       ├── selection/
-│       │   ├── raycast.lua
-│       │   └── selector.lua
-│       ├── zones/
-│       │   ├── renderer.lua
-│       │   └── builder.lua
-│       ├── discovery/
-│       │   └── scanner.lua
-│       ├── viewing/
-│       │   ├── controls.lua
-│       │   ├── calibration.lua
-│       │   └── camera.lua
-│       └── editor/
-│           └── editor.lua
-└── web/
-    ├── index.html
-    ├── css/
-    │   └── main.css
-    └── js/
-        ├── notifications.js
-        ├── dialogs.js
-        ├── api.js
-        ├── tree.js
-        ├── permissions.js
-        ├── editor.js
-        └── app.js
+└── SECURITY.md
 ```
 
 ### Architectural Layers
@@ -199,6 +137,7 @@ gt_cam/
 | `config/permissions.lua` | `Config.AdminPermissions`, `Config.TrustedPermissionProviders`, `Config.TrustedIntegrationResources` |
 | `config/camera_models.lua` | Registry of 10 GTA V CCTV props (`prop_cctv_cam_01a` through `07a`) with category (`90`/`180`), lens offset, rotation offset, FOV, zoom, and calibration status |
 | `config/floors.lua` | Floor height, cluster/review thresholds, and naming templates |
+| `config/media.lua` | Capture controls, media format, recording limits and retention settings |
 
 ---
 
@@ -243,12 +182,13 @@ exports.gt_cam:RegisterPermissionProvider('my_jobs', {
     getJobGrades = function(jobId) return {} end,
     getJobRoles = function(jobId) return { { id = 'detective', label = 'Detective' } } end,
     getJobPermissions = function(jobId) return { { id = 'camera.view', label = 'View Cameras' } } end,
-    getPlayerRoles = function(source, jobId) return { 'detective' } end,
-    hasPermission = function(source, jobId, permissionId) return true end,
+    -- Replace these placeholders with server-authoritative checks from your job system.
+    getPlayerRoles = function(source, jobId) return {} end,
+    hasPermission = function(source, jobId, permissionId) return false end,
 })
 ```
 
-All callbacks are optional; implement only what your resource supports. When the owning resource stops, its provider is automatically unregistered and active viewers are revalidated.
+This example deliberately denies role and permission access until real server-side membership checks are implemented. Grant only explicitly authorized permissions. All callbacks are optional; implement only what your resource supports. When the owning resource stops, its provider is automatically unregistered and active viewers are revalidated.
 
 ---
 
@@ -275,6 +215,10 @@ All callbacks are optional; implement only what your resource supports. When the
 - `RegisterPermissionProvider(providerId, configuration)` (trusted resources only)
 - `UnregisterPermissionProvider(providerId)` (owning resource only)
 - `SetCameraStatus(cameraId, status)` (trusted integration resources only)
+
+### Media and Integration
+
+The media backend stores captures on the server with metadata in `gt_cam_media`. External resources should use requester-aware authorization checks and the applicable media exports, rather than directly exposing stored files. Screenshots are optional; video recording is experimental and has no game audio by default. See [deployment checklist](docs/DEPLOYMENT.md) for operational guidance.
 
 ### Client Exports
 
@@ -308,6 +252,7 @@ All callbacks are optional; implement only what your resource supports. When the
 - `gt_cam_access_rule_grades` — Normalized grade selections per rule
 - `gt_cam_access_rule_roles` — Normalized role selections per rule
 - `gt_cam_access_rule_permissions` — Normalized permission selections per rule
+- `gt_cam_media` — Capture metadata, job ownership, status, file reference, timestamps and dimensions
 
 ---
 
