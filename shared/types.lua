@@ -1,0 +1,106 @@
+-- GT CAM
+-- Copyright (c) 2026 GT
+
+---@class GtCamVector3
+---@field x number
+---@field y number
+---@field z number
+
+---@class GtCamVector2
+---@field x number
+---@field y number
+
+---@class GtCamRotation
+---@field pitch number
+---@field roll number
+---@field yaw number
+
+---@class GtCamModelDefinition
+---@field model string
+---@field hash integer
+---@field label string
+---@field category '90'|'180'
+---@field lensOffset GtCamVector3
+---@field rotationOffset GtCamRotation
+---@field defaultFov number
+---@field minZoom number
+---@field maxZoom number
+---@field horizontalLimit number
+---@field verticalMin number
+---@field verticalMax number
+---@field calibrationStatus 'verified'|'estimated'
+
+---@class GtCamZone
+---@field id integer
+---@field zoneKey string
+---@field name string
+---@field description string?
+---@field polygon GtCamVector2[]
+---@field minZ number
+---@field maxZ number
+---@field groundZ number
+---@field enabled boolean
+---@field createdAt string?
+---@field updatedAt string?
+
+---@class GtCamFloor
+---@field id integer
+---@field floorKey string
+---@field zoneId integer
+---@field name string
+---@field level integer
+---@field displayOrder integer
+---@field minZ number
+---@field maxZ number
+---@field classificationSource 'auto'|'manual'|'review'
+---@field manualOverride boolean
+---@field createdAt string?
+---@field updatedAt string?
+
+---@class GtCamCamera
+---@field id integer
+---@field cameraKey string
+---@field floorId integer
+---@field zoneId integer?
+---@field name string
+---@field description string?
+---@field modelName string
+---@field modelHash integer
+---@field position GtCamVector3
+---@field rotation GtCamRotation
+---@field interiorId integer
+---@field lensOffset GtCamVector3
+---@field rotationOffset GtCamRotation
+---@field horizontalLimit number
+---@field verticalMin number
+---@field verticalMax number
+---@field defaultFov number
+---@field minZoom number
+---@field maxZoom number
+---@field manualCalibration boolean
+---@field status string
+---@field enabled boolean
+---@field registrationSource 'manual'|'discovery'
+---@field createdAt string?
+---@field updatedAt string?
+
+---@class GtCamAccessRule
+---@field id integer
+---@field ruleKey string
+---@field zoneId integer
+---@field jobId string
+---@field ruleType 'job'|'grade'|'role'|'permission'
+---@field providerId string?
+---@field matchMode 'any'|'all'
+---@field enabled boolean
+---@field grades integer[]
+---@field roles string[]
+---@field permissions string[]
+---@field unresolved boolean?
+---@field unresolvedReasons string[]?
+
+---@class GtCamResult
+---@field ok boolean
+---@field code string
+---@field data any
+---@field message string?
