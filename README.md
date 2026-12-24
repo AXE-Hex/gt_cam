@@ -44,11 +44,13 @@ GT CAM (`gt_cam`) provides reusable server-side and client-side infrastructure t
 
 ### Placement
 
-Place the resource at:
+Extract the `gt_cam` folder into your server's resources directory:
 
 ```text
-resources/[gt]/gt_cam
+resources/gt_cam
 ```
+
+You can also place it in any resource category folder, such as `resources/[gt]/gt_cam`. The `[gt]` category is optional; the resource folder itself must be named `gt_cam`.
 
 ### Database Setup
 
